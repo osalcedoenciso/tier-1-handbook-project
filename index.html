@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tier 1 Support Operations Handbook - Web Interactive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2>Recurly Support</h2>
+                <button id="themeToggle" class="icon-btn" title="Toggle Dark Mode">🌙</button>
+            </div>
+            <p>Colombia Team | T1 Handbook</p>
+        </div>
+        <div class="search-container">
+            <span class="search-label">Search (Press / or Cmd+K)</span>
+            <input type="text" id="searchInput" placeholder="Search and highlight...">
+        </div>
+        <nav class="toc">
+            <ul>
+                <li><a href="#sec-1"><span class="toc-icon">🎯</span> 1. Roles & Scope</a></li>
+                <li><a href="#sec-2"><span class="toc-icon">🎫</span> 2. Ticket Handling</a></li>
+                <li><a href="#sec-3"><span class="toc-icon">🔄</span> 3. Backline Escalation</a></li>
+                <li><a href="#sec-4"><span class="toc-icon">📝</span> 4. Investigation Checklist</a></li>
+                <li><a href="#sec-5"><span class="toc-icon">💬</span> 5. Schedule & Chat</a></li>
+                <li><a href="#sec-6"><span class="toc-icon">✅</span> 6. Troubleshooting Framework</a></li>
+                <li><a href="#sec-7"><span class="toc-icon">☁️</span> 7. Cloud Requests</a></li>
+                <li><a href="#sec-9"><span class="toc-icon">🤖</span> 8. AI Tools Policy</a></li>
+                <li><a href="#sec-10"><span class="toc-icon">🌴</span> 9. OOO & Holiday</a></li>
+                <li><a href="#sec-11"><span class="toc-icon">⭐</span> 10. Premium Support</a></li>
+                <li><a href="#sec-12"><span class="toc-icon">📊</span> 11. Reporting</a></li>
+                <li><a href="#sec-13"><span class="toc-icon">💬</span> 12. Slack Procedures</a></li>
+                <li><a href="#sec-14"><span class="toc-icon">🎓</span> 13. T1 Expectations</a></li>
+                <li><a href="#sec-15"><span class="toc-icon">🤝</span> 14. Cross-Functional</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+        <div class="content-container">
+
+            <div id="noResults" class="no-results">
+                No matching results found. Try a different search term.
+            </div>
+
+            <div id="handbookContent">
+                <section id="header-section">
+                    <h1 class="gradient-text">TIER 1 SUPPORT Operations Handbook</h1>
+                    <p><strong>Version:</strong> 10.6 (QBO & Winible Update)<br>
+                    <strong>Supervisor:</strong> Omar Salcedo | <strong>Director:</strong> Tony Browne</p>
+                </section>
+
+                <section id="sec-1" class="searchable">
+                    <h2><span class="heading-icon">🎯</span> 1. Roles & Scope of Responsibilities</h2>
+                    <h3>1.1 Tier 1 Support Specialist — Full Topic Coverage</h3>
+                    <p>Tier 1 is responsible for providing the initial first contact support to Merchants. The following topics are fully within T1 scope:</p>
+                    <ul>
+                        <li><strong>Account & Billing:</strong> Account Hierarchy, Accounts, Account Updater, Adjustments, Billing Info, Credit Invoices, Invoice Address, Invoicing, Manual Payments, Recurly Billing, Reports.</li>
+                        <li><strong>Authentication & Security:</strong> Authentication, Auth/Capture, OAuth, SSO, User Roles/Rights, DMARC, Third Party Vulnerabilities, Velocity Checks, 2FA (Two-Factor Authentication).</li>
+                        <li><strong>Subscriptions & Plans:</strong> Catalog, Cardless Free Trials, Discounts/Coupons, Dunning, Gift Cards/Subscriptions, OnlyBill What Changed, Pause Subscription, Plan Configuration, Plans, Proration, Subscription Provisioning, Subscription Terms, Subscriptions/Subscribers.</li>
+                        <li><strong>Payments & Gateways:</strong> Chargebacks, Existing/New Currencies, Existing/New Payment Methods, Fraud Attacks, Fraud Management, Gateway A/B Testing, Gateway Routing, Payment Gateways, Intelligent Gateway Routing, Kount Integration, Transactions, 3DS (3D Secure).</li>
+                        <li><strong>Platform Features:</strong> Avalara AvaTax Pro, Avalara Taxes, Customer History UI, Email Notifications, Exports, HAM (Hosted Account Mgmt), HPP (Hosted Payments Pages), Platform, Product Catalog, Query Updates, Retries, Shipping Fee, Site Configuration, Statuses, Tax: Mixed Tax Pricing, Template HTML Tags, Usage-Based Billing, VAT: EU, Vertex O-Series, Webhook Deliverability/Errors, Webhooks XML Schema.</li>
+                        <li><strong>Engage:</strong> Initial investigation of Engage-related merchant issues; replication of the issue in the Engage sandbox environment where possible.</li>
+                        <li><strong>Commerce:</strong> Initial investigation of Commerce-related merchant issues; replication of the issue in your personal Commerce store where possible.</li>
+                        <li><strong>Winible Transactions (Workbench):</strong> Locate Winible transactions using the Workbench tool. See Playbook 16.12 for the step-by-step lookup process.</li>
+                        <li><strong>NetSuite Syncs (Workbench):</strong> Investigate and track NetSuite sync issues using the Workbench tool. Initial triage only — resync/backfill requests must be escalated to T2.</li>
+                    </ul>
+                    <h3>1.3 Graylog Usage — Escalation Threshold</h3>
+                    <div class="table-responsive">
+                    <table>
+                        <tr><th>Scenario</th><th>T1 Action</th><th>Escalate When</th></tr>
+                        <tr><td>API 4xx errors</td><td>Investigate payload, merchant config, feature flags in Graylog</td><td>Root cause not identifiable within 20 min</td></tr>
+                        <tr><td>API 5xx errors</td><td>Confirm in Graylog; check status page</td><td>Always — infrastructure-level</td></tr>
+                        <tr><td>Webhook failures</td><td>Check Graylog delivery logs; verify merchant endpoint config</td><td>Retries exhausted and endpoint confirmed healthy</td></tr>
+                        <tr><td>Billing/dunning anomalies</td><td>Cross-reference subscription lifecycle in Admin + Graylog</td><td>Behavior contradicts documented feature flag logic</td></tr>
+                        <tr><td>TaxMan/Avalara in Graylog</td><td>Use company_id + invoice_id; find taxman request &rarr; copy Recurly Request ID &rarr; find Avalara response</td><td>If Avalara response not found or shows systemic error</td></tr>
+                        <tr><td>Unknown behavior</td><td>Search KB, Slack, historical tickets</td><td>After 30 min with no resolution path</td></tr>
+                    </table>
+                    </div>
+                    <h3>1.4 T1 vs T2 — Scope Delineation & Escalations</h3>
+                    <div class="warning">
+                        <strong>⚠️ Note on Engineering Escalations (EE):</strong> T1 escalating to T2 via macro is NOT an EE (Engineering Escalation) ticket. EE tickets are created in JIRA by T2/T3. Never communicate to CSMs or merchants that something has been 'escalated to Engineering' unless T2 has confirmed an EE ticket was created.
+                    </div>
+                </section>
+
+                <section id="sec-2" class="searchable">
+                    <h2><span class="heading-icon">🎫</span> 2. Ticket Handling Protocols</h2>
+                    <h3>2.0 How to Proceed With a New Ticket</h3>
+                    <p>When you receive a ticket, follow this order of actions before taking any other step:</p>
+                    <ol>
+                        <li><strong>Read the ticket fully</strong> — Understand the full context before responding. Do not reply until you know what is being asked.</li>
+                        <li><strong>Complete the Impact Assessment</strong> — Identify priority (Critical/High/Medium/Low), revenue impact, churn risk, and whether this is a multi-merchant issue.</li>
+                        <li><strong>Confirm scope</strong> — Is this in Tier 1 scope? If not, route it immediately per Section 2.4 routing timeframes.</li>
+                        <li><strong>Begin investigation</strong> — Follow the Investigation Checklist (Section 4) before drafting any reply.</li>
+                        <li><strong>Draft your first reply</strong> — Acknowledge receipt, state what you have found or are investigating, and set expectations. For generic or incomplete first contacts, send a clarifying email before end of shift (see Section 2.2).</li>
+                        <li><strong>Set ticket status correctly</strong> — Open, Pending, On-Hold, or Solved as appropriate.</li>
+                    </ol>
+                    <div class="note">
+                        <strong>Weekend Tickets:</strong> Agents working on Saturday or Sunday may check the Open tickets section and work tickets that were updated over the weekend. <strong>Do not take ownership</strong> of these tickets — leave assignee unchanged. Add internal notes with any findings, and the assigned agent will follow up on their next shift.
+                    </div>
+
+                    <h3>2.1 Impact Assessment, Site Subdomain & Ticket Type</h3>
+                    <p>Within the first <strong>30 minutes of taking ownership</strong> of a ticket, you must complete all three of the following fields in Zendesk — before submitting your first public reply:</p>
+                    <ul>
+                        <li><strong>Impact Assessment</strong> — Identify priority (Critical / High / Medium / Low), revenue impact, churn risk, and whether this is a multi-merchant issue. Document this as an internal note or via the macro field.</li>
+                        <li><strong>Site Subdomain</strong> — Add the merchant's Recurly site subdomain if the merchant provided it in their message, or if it appears in their email signature or email address domain. Do not leave this blank when the information is available.</li>
+                        <li><strong>Ticket Type</strong> — Set the appropriate type: <em>Question</em> (how-to or general inquiry), <em>Incident</em> (something is broken or not working as expected), <em>Problem</em> (root cause tied to a known or systemic issue), or <em>Task</em> (an action item, request, or configuration change).</li>
+                    </ul>
+                    <p>Priority triage rules:</p>
+                    <ul>
+                        <li><strong>Revenue-related:</strong> Yes AND Tier 1 Merchant = Set priority to Critical/High immediately; notify supervisor if unresolved at 1 hour.</li>
+                        <li><strong>Churn risk:</strong> Yes OR in active escalation = Tag ticket; loop in TAM/CSM; do not wait for SLA to expire.</li>
+                        <li><strong>Multi-merchant:</strong> Evaluate for incident threshold (3+ merchants = open incident); post in #ts-incidents.</li>
+                        <li><strong>Timeframe > 3 days:</strong> Flag as potentially systemic; check Graylog for patterns before first reply.</li>
+                    </ul>
+
+                    <h3>2.2 Ticket Handoff — OOO, End of Shift, End of Week</h3>
+                    <p><strong>Pre-Handoff Checklist:</strong> Add internal note: current status, last merchant communication, investigation findings, required next step. Confirm ticket status is correctly set. Reassign the ticket OR add the covering agent as a Follower.</p>
+                    <p><strong>Internal Note Must Include:</strong></p>
+                    <ul>
+                        <li>A link to the ticket or any relevant side conversations.</li>
+                        <li>Screenshots documenting the issue or investigation steps.</li>
+                        <li>Results from your attempt to replicate the issue in your dev site — including the steps you followed and what you observed.</li>
+                        <li>If replication was not possible, a clear explanation of why (e.g., feature not available in sandbox, requires production-only data, specific gateway not configurable in dev).</li>
+                    </ul>
+
+                    <h3>2.3 Reassigning vs. Adding as Follower</h3>
+                    <p><strong>Reassign:</strong> OOO; end of shift with a critical or urgent pending reply; handing to T2; or the ticket belongs to a Premium merchant that still requires additional troubleshooting.<br>
+                    <strong>Add as Follower:</strong> Visibility needed on a ticket you no longer own.<br>
+                    <strong>CC on Side Conversation:</strong> T2, Cloud, or Engineering needs awareness without changing ownership.</p>
+
+                    <h3>2.4 Queue Routing Timeframes</h3>
+                    <p>When triaging tickets that belong to other internal queues or require specific cross-functional handoffs, agents must reassign or route the ticket within the following time limits:</p>
+                    <ul>
+                        <li><strong>Within 10 minutes:</strong> Valid ticket Review, GDPR</li>
+                        <li><strong>Up to 60 minutes:</strong> Finance, Compliance, Account Management</li>
+                    </ul>
+                </section>
+
+                <section id="sec-3" class="searchable">
+                    <h2><span class="heading-icon">🔄</span> 3. Backline Escalation Workflow (Phase 1 & 2)</h2>
+                    <p><strong>Official Document:</strong> <a href="https://docs.google.com/document/d/1aGyM38VohszRkdJ2gMA1Uv8LKCrPTWr_ufUMmZsgFM0/edit?tab=t.8xi7hc8vbs00#heading=h.ezinshk9vbmk" target="_blank">Tier 1 to Tier 2 Escalation SOP</a></p>
+                    <p>When transferring a ticket from Tier 1 to Tier 2, you must follow the precise steps outlined to prevent knowledge silos and asynchronous delays.</p>
+
+                    <div class="warning" style="border-left-color: var(--poppy-color);">
+                        <strong>Escalation Timeframe SLA:</strong> The maximum amount of time to escalate a ticket to Tier 2—after clearly identifying the issue and knowing that it is out of your scope, or that it needs deeper investigation—is <strong>48 business hours</strong>.
+                    </div>
+
+                    <h3>3.1 Workflow A: Escalate to T2 (Complex Technical Issues)</h3>
+                    <p>Use when T1 troubleshooting is exhausted (e.g., APIs, client libraries, reproducible bugs).</p>
+                    <ol>
+                        <li>Use macro: <strong>🔷 Escalate to Tier 2</strong> and fill out the internal comment template completely. Submit as Open.</li>
+                        <li>Zendesk automatically triggers a Side Conversation in <code>#t2-escalations</code> flagged as <strong style="color: var(--poppy-color);">"Warm Handoff Required"</strong>.</li>
+                        <li><strong>The Huddle:</strong> The assigned T2 agent will ping you to initiate a brief Slack Huddle. You will brief them, learn their approach, and they will take ownership.</li>
+                    </ol>
+
+                    <h3>3.2 Workflow B: Assign to T2 (SME / Access Requests)</h3>
+                    <p>Use for straightforward requests that require T2 system access or SME approval (Apple Pay CSR, Data Migration, NetSuite, Salesforce, Site Closure).</p>
+                    <ol>
+                        <li>Use macro: <strong>📤 Ticket Routing: 🔷 Assign to Tier 2 (SME Required)</strong>.</li>
+                        <li>Leave a clear internal comment summarizing the exact access/action required. Submit as Open.</li>
+                        <li>Zendesk automatically triggers a Side Conversation in <code>#t2-escalations</code> flagged as <strong style="color: var(--teal-color);">"SME Reassignment - No Huddle Required"</strong>.</li>
+                        <li>T2 handles this asynchronously; a huddle is only required if critical info is missing.</li>
+                    </ol>
+
+                    <h3>3.3 Phase 2: The Proactive "Safety Net" (Consultation)</h3>
+                    <p>A safety net workflow where Zendesk automatically alerts <code>#t2-proactive-assist</code> if an agent is stuck. The T2 Handoff Lead will initiate a 10-15 minute Slack Huddle to brainstorm. Zendesk trips alerts for:</p>
+                    <ul>
+                        <li><strong>The Time Trap:</strong> Open >48 business hours without a public reply.</li>
+                        <li><strong>The Echo Chamber:</strong> 3+ consecutive internal notes from the same T1 agent without status change.</li>
+                        <li><strong>The Re-open Loop:</strong> Customer replies 2+ times stating the workaround failed.</li>
+                    </ul>
+                </section>
+
+                <section id="sec-4" class="searchable">
+                    <h2><span class="heading-icon">📝</span> 4. Ticket Investigation Checklist</h2>
+                    <p>Before escalating a ticket to Tier 2 — or before closing — you must complete a thorough investigation. Ask yourself each of the following questions and document your answers as internal notes in Zendesk.</p>
+
+                    <ol>
+                        <li>
+                            <strong>Understand the Issue</strong><br>
+                            Do you understand the issue? What Recurly object is involved (Payments, Invoicing, Email templates, Billing, Webhooks)?
+                        </li>
+                        <li>
+                            <strong>Information Gathering</strong><br>
+                            Do you have enough information to continue? Is it in Tier 1 scope? Is it solvable within 24 hours? Have you asked the merchant for any missing information?
+                        </li>
+                        <li>
+                            <strong>Formulate a Theory</strong><br>
+                            Do you have a theory on why this is happening? Is the behavior working as expected (WAE)?
+                        </li>
+                        <li>
+                            <strong>Slack Research</strong><br>
+                            Have you searched Slack for related threads? If so, share any meaningful insights found.
+                        </li>
+                        <li>
+                            <strong>Historical Tickets</strong><br>
+                            Have you searched previous tickets for similar cases? If so, share the ticket numbers you reviewed.
+                        </li>
+                        <li>
+                            <strong>Documentation Review</strong><br>
+                            Have you checked the documentation? What did you find in the internal or external knowledge base?
+                        </li>
+                        <li>
+                            <strong>AI Consultation</strong><br>
+                            Have you consulted AI tools (IA Triage, RAKA, Gemini, Claude)? What did each return?
+                        </li>
+                        <li>
+                            <strong>Graylog Analysis</strong><br>
+                            Have you checked Graylog? Share the research you performed, the queries you used, the results you found, and attach the exported file from your findings.
+                        </li>
+                        <li>
+                            <strong>Environment Replication</strong><br>
+                            Did you attempt to replicate the issue in your Sandbox or Dev environment? Check site configuration. Attach links and screenshots in internal notes. Were you able to replicate it? What steps did you follow? If not, explain why replication was not possible.
+                        </li>
+                        <li>
+                            <strong>Peer Assistance</strong><br>
+                            Have you asked in a Slack channel? Have you posted in <code>#ts-questions</code>? After 1 hour without resolution, have you tagged <code>@support-engineer</code>?
+                        </li>
+                    </ol>
+
+                    <div class="warning">
+                        <strong>Escalations with incomplete investigation documentation will be returned to T1.</strong> All 10 checklist items must be addressed in your internal note before using the escalation macro.
+                    </div>
+                </section>
+
+                <section id="sec-5" class="searchable">
+                    <h2><span class="heading-icon">💬</span> 5. Schedule & Chat Rotation</h2>
+                    <h3>5.1 Master Schedule & Shifts</h3>
+                    <p>Each agent handles primary chat coverage for one full week per quarter. On off-weeks, agents focus on tickets and emails.</p>
+
+                    <div style="display:flex; align-items:center; gap:12px; margin:18px 0 10px;">
+                        <label for="tzSelect" style="font-weight:600; font-size:0.95rem;">View shifts in:</label>
+                        <select id="tzSelect" style="padding:8px 12px; border-radius:8px; border:1px solid var(--border-color); background:var(--code-bg); color:var(--text-color); font-family:inherit; font-size:0.95rem; cursor:pointer;">
+                            <option value="CDT">CDT (Central Daylight Time)</option>
+                            <option value="CST">CST (Central Standard Time)</option>
+                            <option value="MST">MST (Mountain Standard Time)</option>
+                            <option value="PST">PST (Pacific Standard Time)</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                    <table id="shiftTable" class="sticky-table">
+                        <thead>
+                            <tr>
+                                <th>Block</th>
+                                <th>Shift A</th>
+                                <th>Shift B</th>
+                                <th>Shift C</th>
+                            </tr>
+                        </thead>
+                        <tbody id="shiftTableBody">
+                        </tbody>
+                    </table>
+                    </div>
+
+                    <script>
+                    (function() {
+                        var shifts = {
+                            CDT: [
+                                ["Work block","7:30 – 9:15 AM","9:00 – 10:45 AM","10:00 – 12:15 PM"],
+                                ["Morning break (15 min)","9:15 – 9:30 AM","10:45 – 11:00 AM","12:15 – 12:30 PM"],
+                                ["Work block","9:30 AM – 12:00 PM","11:00 AM – 1:00 PM","12:30 – 2:30 PM"],
+                                ["Lunch (1 hr)","12:00 – 1:00 PM","1:00 – 2:00 PM","2:30 – 3:30 PM"],
+                                ["Work block","1:00 – 3:30 PM","2:00 – 4:30 PM","3:30 – 5:00 PM"],
+                                ["Afternoon break (15 min)","3:30 – 3:45 PM","4:30 – 4:45 PM","5:00 – 5:15 PM"],
+                                ["Work block","3:45 – 4:30 PM","4:45 – 6:00 PM","5:15 – 7:00 PM"]
+                            ],
+                            CST: [
+                                ["Work block","6:30 – 8:15 AM","8:00 – 9:45 AM","9:00 – 11:15 AM"],
+                                ["Morning break (15 min)","8:15 – 8:30 AM","9:45 – 10:00 AM","11:15 – 11:30 AM"],
+                                ["Work block","8:30 – 11:00 AM","10:00 AM – 12:00 PM","11:30 AM – 1:30 PM"],
+                                ["Lunch (1 hr)","11:00 AM – 12:00 PM","12:00 – 1:00 PM","1:30 – 2:30 PM"],
+                                ["Work block","12:00 – 2:30 PM","1:00 – 3:30 PM","2:30 – 4:00 PM"],
+                                ["Afternoon break (15 min)","2:30 – 2:45 PM","3:30 – 3:45 PM","4:00 – 4:15 PM"],
+                                ["Work block","2:45 – 3:30 PM","3:45 – 5:00 PM","4:15 – 6:00 PM"]
+                            ],
+                            MST: [
+                                ["Work block","5:30 – 7:15 AM","7:00 – 8:45 AM","8:00 – 10:15 AM"],
+                                ["Morning break (15 min)","7:15 – 7:30 AM","8:45 – 9:00 AM","10:15 – 10:30 AM"],
+                                ["Work block","7:30 – 10:00 AM","9:00 – 11:00 AM","10:30 AM – 12:30 PM"],
+                                ["Lunch (1 hr)","10:00 – 11:00 AM","11:00 AM – 12:00 PM","12:30 – 1:30 PM"],
+                                ["Work block","11:00 AM – 1:30 PM","12:00 – 2:30 PM","1:30 – 3:00 PM"],
+                                ["Afternoon break (15 min)","1:30 – 1:45 PM","2:30 – 2:45 PM","3:00 – 3:15 PM"],
+                                ["Work block","1:45 – 2:30 PM","2:45 – 4:00 PM","3:15 – 5:00 PM"]
+                            ],
+                            PST: [
+                                ["Work block","4:30 – 6:15 AM","6:00 – 7:45 AM","7:00 – 9:15 AM"],
+                                ["Morning break (15 min)","6:15 – 6:30 AM","7:45 – 8:00 AM","9:15 – 9:30 AM"],
+                                ["Work block","6:30 – 9:00 AM","8:00 – 10:00 AM","9:30 – 11:30 AM"],
+                                ["Lunch (1 hr)","9:00 – 10:00 AM","10:00 – 11:00 AM","11:30 AM – 12:30 PM"],
+                                ["Work block","10:00 AM – 12:30 PM","11:00 AM – 1:30 PM","12:30 – 2:00 PM"],
+                                ["Afternoon break (15 min)","12:30 – 12:45 PM","1:30 – 1:45 PM","2:00 – 2:15 PM"],
+                                ["Work block","12:45 – 1:30 PM","1:45 – 3:00 PM","2:15 – 4:00 PM"]
+                            ]
+                        };
+                        function renderShifts(tz) {
+                            var tbody = document.getElementById('shiftTableBody');
+                            if (!tbody) return;
+                            tbody.innerHTML = '';
+                            var rows = shifts[tz] || shifts['CDT'];
+                            rows.forEach(function(row) {
+                                var tr = document.createElement('tr');
+                                var isBreak = row[0].toLowerCase().includes('break') || row[0].toLowerCase().includes('lunch');
+                                row.forEach(function(cell) {
+                                    var td = document.createElement('td');
+                                    td.textContent = cell;
+                                    if (isBreak) td.style.backgroundColor = 'rgba(255,215,6,0.08)';
+                                    if (row[0] === 'Lunch (1 hr)') td.style.backgroundColor = 'rgba(45,206,206,0.08)';
+                                    tr.appendChild(td);
+                                });
+                                tbody.appendChild(tr);
+                            });
+                        }
+                        document.addEventListener('DOMContentLoaded', function() {
+                            renderShifts('CDT');
+                            var sel = document.getElementById('tzSelect');
+                            if (sel) sel.addEventListener('change', function() { renderShifts(this.value); });
+                        });
+                    })();
+                    </script>
+
+                    <div class="note">
+                        <strong>Important Documents:</strong><br>
+                        - <a href="https://docs.google.com/spreadsheets/d/17uYqvpyosvOe_WwOw3I97VX2MKNoLjqlP6uWnW9vV50/edit?usp=sharing" target="_blank">Current Master Schedule (Shifts, Chat Rotation & Saturday Coverage)</a><br>
+                        - <a href="https://docs.google.com/spreadsheets/d/1HuzOJuQNrstfgRXswTxrlQUUSxHuCmqx5vkOPq8vbHU/edit?gid=373774287#gid=373774287" target="_blank">Old/Deprecated Schedule Reference</a>
+                    </div>
+
+                    <h3>5.2 Backup Activation & Limits</h3>
+                    <p>One primary agent handles chat all day for their assigned week. Backup agents step in when the primary has 2 simultaneous active chats. Maximum 2 concurrent chats per agent.</p>
+                    <ul>
+                        <li><strong>0–1 chats:</strong> Primary handles alone; backup remains on tickets.</li>
+                        <li><strong>2 chats (MAX):</strong> Backup 1 is notified / routing activates; picks up next incoming chat.</li>
+                        <li><strong>3 chats (overflow):</strong> Backup 2 activates; Backup 1 and 2 share overflow.</li>
+                    </ul>
+
+                    <h3>5.3 Chat-to-Ticket Macro — Minimum Requirements</h3>
+                    <p>When a chat is converted to a ticket, the agent must complete the ticket fields before sending it to the queue:</p>
+                    <ul>
+                        <li>Chat Transcript</li>
+                        <li>Issue Summary</li>
+                        <li>Troubleshooting Steps Taken</li>
+                        <li>Expected vs. Current Behavior</li>
+                        <li>Impact Assessment</li>
+                        <li>Next Step Required</li>
+                    </ul>
+
+                    <h3>5.4 Schedule Changes & Absence Notifications</h3>
+
+                    <h4>Planned Schedule Changes</h4>
+                    <p>Any planned change to your assigned shift or chat rotation week — including timezone adjustments or coverage trades — must be communicated to your direct supervisor <strong>at least 2 weeks in advance</strong>.</p>
+                    <ul>
+                        <li>Send a formal email or Slack message to your supervisor with the specific dates affected, the reason for the change, and the proposed coverage arrangement (who is covering, if applicable).</li>
+                        <li>Changes are not confirmed until you receive explicit approval from your supervisor. Do not assume approval has been granted.</li>
+                        <li>Last-minute requests (fewer than 2 weeks out) will be evaluated on a case-by-case basis and are not guaranteed to be approved.</li>
+                    </ul>
+
+                    <h4>Schedule Swaps</h4>
+                    <p>If two agents agree to swap shifts or chat rotation weeks, <strong>both agents must notify their respective supervisors at least 1 week in advance</strong>. The swap is not approved until both supervisors have confirmed.</p>
+                    <ul>
+                        <li>Each agent is responsible for notifying their own direct supervisor — do not assume the other agent's supervisor was informed.</li>
+                        <li>The notification must include the names of both agents involved, the specific dates being swapped, and confirmation that both parties have agreed.</li>
+                        <li>Swaps arranged without supervisor approval will not be recognized as official schedule changes.</li>
+                    </ul>
+
+                    <h4>Unplanned Absences & Emergencies</h4>
+                    <p>If you are unable to attend your shift due to an emergency, illness, or any unexpected situation, you must notify your direct superior before or as early as possible on the day of the absence.</p>
+                    <ul>
+                        <li><strong>Send a formal communication</strong> (email or Slack direct message) to your supervisor stating the reason for absence, the expected duration, and any urgent pending work that needs coverage.</li>
+                        <li>A verbal mention or a message in a team channel is <em>not</em> sufficient — a direct message to your supervisor is required.</li>
+                        <li>If your supervisor is unavailable, escalate to the next level of leadership and copy your supervisor.</li>
+                    </ul>
+
+                    <div class="warning">
+                        <strong>Failure to notify your supervisor directly and in advance may be recorded as an unexcused absence.</strong> When in doubt, over-communicate — a quick message is always better than silence.
+                    </div>
+                </section>
+
+                <section id="sec-6" class="searchable">
+                    <h2><span class="heading-icon">✅</span> 6. Troubleshooting Framework (CompTIA 6-Step Method)</h2>
+                    <div class="table-responsive">
+                    <table>
+                        <tr><th>Stage</th><th>Key Standard</th></tr>
+                        <tr><td>1. Identify the Problem</td><td>Reply within SLA; complete Impact Assessment; restate objective; ask for all missing details at once.</td></tr>
+                        <tr><td>2. Establish a Theory</td><td>Check IA Triage, KB, feature flags. Document hypothesis internally.</td></tr>
+                        <tr><td>3. Test the Theory</td><td>Use Sandbox/Dev and Graylog (limit 20 mins for API errors).</td></tr>
+                        <tr><td>4. Plan of Action</td><td>Provide resolution OR complete T1 &rarr; T2 Escalation Form before routing. Must fill ALL macro fields.</td></tr>
+                        <tr><td>5. Verify Functionality</td><td>Check Graylog logs to ensure errors stopped; ask merchant to confirm.</td></tr>
+                        <tr><td>6. Document Findings</td><td>Summarize root cause internally; log AI usage; close formally.</td></tr>
+                    </table>
+                    </div>
+                </section>
+
+                <section id="sec-7" class="searchable">
+                    <h2><span class="heading-icon">☁️</span> 7. Cloud Requests</h2>
+                    <h3>7.1 API Rate Limit Increase</h3>
+                    <p>The number entered here will be the amount per minute that can be set for the limit. In Support, we can approve up to <strong>9,999/min</strong> without Cloud approval. For any requests for <strong>10,000/5 min or more</strong>, we must reach out to <strong>Paul K. in the #cloud Slack channel</strong> for approval.</p>
+                    <p><strong>Required information before any request to Cloud:</strong></p>
+                    <ul>
+                        <li>Specific Use Case</li>
+                        <li>Current Limit / Requested Limit</li>
+                        <li>Relation to upcoming renewals/events</li>
+                        <li>Specific API endpoints being targeted</li>
+                        <li>Expected duration of the increase</li>
+                        <li>Confirmation that the merchant reviewed pagination best practices</li>
+                    </ul>
+                </section>
+
+                <section id="sec-9" class="searchable">
+                    <h2><span class="heading-icon">🤖</span> 9. AI Tools Policy</h2>
+                    <ol>
+                        <li><strong>IA Triage (Zendesk):</strong> 1st priority for component fields, summaries, drafted responses. Verify if confidence &lt;70%.</li>
+                        <li><strong>RAKA:</strong> Recurly-specific KB searches, known issue lookups. Move on if answer not found after 2 searches.</li>
+                        <li><strong>Gemini:</strong> Summarizing long threads, drafting merchant replies, researching general API/integration concepts.</li>
+                        <li><strong>Claude:</strong> Deep reasoning, multi-document synthesis, complex escalation note drafting. Use sparingly.</li>
+                        <li><strong>Opencode:</strong> <span style="background:rgba(255,215,6,0.2);color:#B7950B;padding:3px 8px;border-radius:6px;font-weight:bold;font-size:0.85em;">Coming Soon</span> — Next-generation AI coding and support assistant. Stay tuned for rollout details.</li>
+                    </ol>
+                    <p><strong>Documentation Requirement:</strong> All AI-generated content must be verified. The tool used, what was asked, confidence %, and how it was used must be documented in internal notes.</p>
+                </section>
+
+                <section id="sec-10" class="searchable">
+                    <h2><span class="heading-icon">🌴</span> 10. OOO Policy & Holiday Coverage (Official)</h2>
+                    <p>When you are out of the office — whether for a day or an extended period — coverage is your responsibility. These steps ensure your team, your tickets, and your stakeholders are not left without support. <strong>This is not optional.</strong> Questions about any of these requirements? Contact Brent or Omar before your absence begins.</p>
+
+                    <h3>10.1 Status & Visibility</h3>
+                    <ul>
+                        <li><strong>Slack Status:</strong> Update your Slack status with the OOO emoji before your absence begins. Include your return date (e.g., "OOO — Back 6/10"). This is the first signal your teammates have that you are unavailable.</li>
+                        <li><strong>Email Auto-Reply:</strong> Configure an auto-reply on your email with your absence dates and an alternate contact. Do not leave external parties or internal stakeholders without acknowledgment.</li>
+                    </ul>
+
+                    <h3>10.2 Ticket & Queue Coverage</h3>
+                    <ul>
+                        <li><strong>Offload Your Tickets:</strong> Reassign or return all open tickets to the queue or a designated SME before going OOO. Customers should not experience delays because of your absence.</li>
+                        <li><strong>Handoff Notes:</strong> For complex or sensitive tickets, include a brief handoff note with context before reassigning.</li>
+                        <li><strong>Arrange Chat Coverage:</strong> Identify a team member who can cover your chat responsibilities. If you cannot find coverage, escalate to Brent or Omar before your absence. Chat coverage is not optional.</li>
+                    </ul>
+
+                    <h3>10.3 Team Notification & Returning</h3>
+                    <ul>
+                        <li><strong>Extended Absences:</strong> If you will be out for more than one business day, notify your team directly in your team Slack channel. Include your return date and coverage arrangements so the team can plan accordingly.</li>
+                        <li><strong>Cross-Functional Teams:</strong> If actively working with product, engineering, CS, etc., notify them before you leave and identify who they should contact in your absence.</li>
+                        <li><strong>Returning from OOO:</strong> Clear your Slack status and email auto-reply on your first day back. Review the queue for items requiring follow-up and check in with your coverage person.</li>
+                    </ul>
+
+                    <h3>10.4 Holiday Coverage & Volunteering</h3>
+                    <p>If you would like to volunteer to work on a designated company holiday, you must sign up using the official Holiday Volunteer sheet:</p>
+                    <ul>
+                        <li><a href="https://docs.google.com/spreadsheets/d/1pQ4gsZhybcII1asFAuOrDo1g-SUUzRDUUkvGAxU2_4U/edit?gid=319360242#gid=319360242" target="_blank">Holiday Volunteer Sign-up Sheet</a></li>
+                    </ul>
+                </section>
+
+                <section id="sec-11" class="searchable">
+                    <h2><span class="heading-icon">⭐</span> 11. Premium Support — SLAs & Update Frequency</h2>
+                    <h3>11.1 First Response SLA by Priority</h3>
+                    <div class="table-responsive">
+                    <table>
+                        <tr><th>Business Impact</th><th>Standard First Reply</th><th>Premium First Reply</th></tr>
+                        <tr><td>Critical / Urgent</td><td>1 hour</td><td>30 minutes</td></tr>
+                        <tr><td>High</td><td>4 hours</td><td>1 hour</td></tr>
+                        <tr><td>Medium / Normal</td><td>16 hours</td><td>2 hours</td></tr>
+                        <tr><td>Low</td><td>24 hours</td><td>8 hours</td></tr>
+                    </table>
+                    </div>
+
+                    <h3>11.2 Frequency of Update SLAs (Premium)</h3>
+                    <p>Once initial contact is made, Premium Support tickets must receive ongoing updates at the following frequencies until resolution:</p>
+                    <ul>
+                        <li><strong>Critical:</strong> Every 2 hours</li>
+                        <li><strong>High:</strong> Every 4 hours</li>
+                        <li><strong>Medium:</strong> Every 24 hours</li>
+                        <li><strong>Low:</strong> Every 48 hours</li>
+                    </ul>
+                </section>
+
+                <section id="sec-12" class="searchable">
+                    <h2><span class="heading-icon">📊</span> 12. Reporting & Dashboards</h2>
+
+                    <h3>12.1 Reporting Cadences</h3>
+                    <p>Management utilizes the following reports to monitor team health:</p>
+                    <ul>
+                        <li><strong>Daily:</strong> Agent Daily Summary, Supervisor Daily Summary</li>
+                        <li><strong>Weekly:</strong> Team Weekly Metrics</li>
+                        <li><strong>Biweekly:</strong> 1:1 Performance Review</li>
+                        <li><strong>Monthly:</strong> Monthly Throughput Report (requires Total ticket volume, SLA compliance rate, CSAT average, Escalation rate, AI deflection numbers, Chat volume/CSAT, QA average score, Premium Support SLA compliance, Agent headcount/availability).</li>
+                        <li><strong>Quarterly:</strong> Quarterly Business Review Input</li>
+                    </ul>
+
+                    <h3>12.2 Zendesk Dashboards</h3>
+                    <p>Monitor your performance, throughput, and availability using the official Zendesk dashboards:</p>
+                    <div class="table-responsive">
+                        <table class="sticky-table">
+                            <thead>
+                                <tr>
+                                    <th>Dashboard Name</th>
+                                    <th>Link</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Tier 1 Agent Dashboard</td>
+                                    <td><a href="https://recurly.zendesk.com/explore/studio#/dashboards/CF48422853CA0E6E0487BF797A56DFA6B9D300240E0FD357180322804E6FD1B4" target="_blank">View Dashboard</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Agent Efficiency</td>
+                                    <td><a href="https://recurly.zendesk.com/explore/studio#/dashboards/precanned/0A333B5C89401A2BF81452D45193E8816BBE00AEB35A64E95D423F82B19BCC74?tab=46901691&f.Start+At=43200" target="_blank">View Dashboard</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Zendesk Agent Availability</td>
+                                    <td><a href="https://recurly.zendesk.com/explore/studio#/dashboards/precanned/0A333B5C89401A2BF81452D45193E8816BBE00AEB35A64E95D423F82B19BCC74?tab=45569281" target="_blank">View Dashboard</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Zendesk Availability (General)</td>
+                                    <td><a href="https://recurly.zendesk.com/explore/studio#/dashboards/9457D27543E253A7B6D7F4F08E6DE6D435C0E55F2B7E38113D3CEAC06C689CEA" target="_blank">View Dashboard</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Tier 1 Metrics</td>
+                                    <td><a href="https://recurly.zendesk.com/explore/studio#/dashboards/CE6CED2C62D144C004D70A27164C131DA9B7DCF1F7C9B01CA2EF89408566D69D" target="_blank">View Dashboard</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Tier 1 Overall Dashboard</td>
+                                    <td><a href="https://recurly.zendesk.com/explore/studio#/dashboards/A6EC25478FAC763F2906C055AAD671ACB2D40FCC750CD3CEDFCE07C7013A549C" target="_blank">View Dashboard</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="sec-13" class="searchable">
+                    <h2><span class="heading-icon">💬</span> 13. Slack Procedures</h2>
+                    <ul>
+                        <li><code>#ts-frontline</code>: Team announcements, schedule updates, EOD summaries, OOO notifications.</li>
+                        <li><code>#ts-questions</code>: Technical questions, peer collaboration, escalation guidance.</li>
+                        <li><code>#cloud</code>: Cloud team requests (only fully formed requests using the template).</li>
+                        <li><code>#ts-incidents</code>: Active incident coordination.</li>
+                        <li><mark style="background-color: var(--poppy-color); color: white;"><code>#payments_support</code>: Filtered channel for high-quality payments engineering questions. <strong>NOT a first stop.</strong></mark></li>
+                    </ul>
+                    <h3>13.1 #payments_support Etiquette & Workflow</h3>
+                    <p>This channel exists so the payments engineering team receives fewer, higher-quality questions. To protect their time, all questions must clear an internal filter first:</p>
+                    <ol>
+                        <li>Float the question in <code>#ts_questions</code> first.</li>
+                        <li>If it is urgent and/or revenue-impacting, tag the T2 or T3 group in that post — or DM someone directly to flag it.</li>
+                    </ol>
+                    <p>From there, one of three things should happen:</p>
+                    <ul>
+                        <li>The question gets answered internally — no <code>#payments_support</code> post needed.</li>
+                        <li>The ticket gets escalated directly to T2/T3.</li>
+                        <li>The question gets refined and posted in <code>#payments_support</code> with the right context.</li>
+                    </ul>
+                </section>
+
+                <section id="sec-14" class="searchable">
+                    <h2><span class="heading-icon">🎓</span> 14. Tier 1 Specialist Expectations</h2>
+                    <h3>14.1 Research & Troubleshooting Order (CompTIA Aligned)</h3>
+                    <p>Align troubleshooting with CompTIA:</p>
+                    <ul>
+                        <li><strong>Step 2 (Theory):</strong> Check IA Triage output in Zendesk (review confidence %, suggested steps, articles). Review official Recurly docs. Search Zendesk historical tickets and Slack history. Use AI tools.</li>
+                        <li><strong>Step 3 (Test):</strong> Verify configurations in Admin Panel (Feature Flags). Replicate the behavior in Sandbox/Dev environments. Consult Graylog for API or webhook verification. Post via macro to #ts-questions.</li>
+                        <li><strong>Step 4 (Escalate):</strong> If steps 2 and 3 do not result in a fix, document your findings in the T1 &rarr; T2 Escalation Form and reassign.</li>
+                    </ul>
+
+                    <h3>14.2 Tools Available for Tier 1</h3>
+                    <p>To effectively perform the investigations outlined in the QA and Escalation frameworks, Tier 1 agents have access to the following tools:</p>
+                    <ul>
+                        <li><strong>Graylog:</strong> For log analysis, API requests, and webhook delivery verification.</li>
+                        <li><strong>Postman:</strong> For testing API endpoints and payloads.</li>
+                        <li><strong>Bugsnag:</strong> For monitoring application errors and exceptions.</li>
+                        <li><strong>Recurly.js:</strong> For testing and replicating frontend checkout behaviors.</li>
+                        <li><strong>Sandbox / Dev Environments:</strong> For safe replication of merchant configurations and testing without impacting production data.</li>
+                        <li><strong>Engage Sandbox:</strong> To replicate Engage-related merchant issues in a safe environment where possible.</li>
+                        <li><strong>Commerce Personal Store:</strong> To replicate Commerce-related merchant issues in your own personal store where possible.</li>
+                        <li><strong>BigQuery:</strong> For advanced data lookups and additional information not found in Graylog (e.g., transaction-level queries, account history, invoice data). Access via the Recurly BigQuery environment.</li>
+                        <li><strong>Workbench:</strong> Specialized tool for two key use cases: <strong>NetSuite Syncs</strong> — investigate and track sync status and failures; <strong>Winible Transactions</strong> — locate and verify Winible transaction records. See Playbook 16.12 for Winible lookup steps.</li>
+                    </ul>
+                </section>
+
+                <section id="sec-15" class="searchable">
+                    <h2><span class="heading-icon">🤝</span> 15. Cross-Functional Team Reference</h2>
+                    <h3>15.1 Account Management</h3>
+                    <p>Engage the Account Management team for existing merchants who have been with Recurly for over 1 year. (Merchants under 1 year should be directed to a Sales Account Executive). Account Managers handle pricing/contract negotiations, customer renewals, plan upgrades, and feature upsells (e.g., Kount, Rev Rec).</p>
+
+                    <h3>15.2 Finance</h3>
+                    <p>Route issues regarding our Customers' Recurly subscriptions to Finance. Use aliases: <code>billing@recurly.com</code>, <code>accounting@recurly.com</code>, <code>accounts-payable@recurly.com</code>, <code>fpa@recurly.com</code>, <code>payroll@recurly.com</code>, <code>revrec@recurly.com</code>.</p>
+
+                    <h3>15.3 Professional Services (PS)</h3>
+                    <p>The PS team offers paid services (Onboarding, Data Migrations, Custom Reports, Integrations, DMARC). Use Zendesk macro, then create a JIRA for Customer Engineering (CE) formatted as: <code>PS: [subdomain] - brief description</code>.</p>
+
+                    <h3>15.4 Internal Knowledge Base & Article Requests</h3>
+                    <p><strong>Strict Rule:</strong> Do not DM or ask for article requests in Slack. They will only be accepted via the Zendesk Knowledge App queue.</p>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <button id="backToTop" title="Back to top">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
